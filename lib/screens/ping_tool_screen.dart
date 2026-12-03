@@ -122,12 +122,12 @@ class _PingToolScreenState extends State<PingToolScreen> {
                   child: TextField(
                     controller: _hostController,
                     enabled: !_isPinging,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: AppTheme.textPrimary,
                       fontSize: 14,
                     ),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Host or IP address',
                       hintText: 'e.g. 1.1.1.1',
                       prefixIcon: Icon(Icons.search, size: 20, color: AppTheme.textMuted),
@@ -139,8 +139,8 @@ class _PingToolScreenState extends State<PingToolScreen> {
                   onPressed: _isPinging ? _stopPing : _startPing,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _isPinging ? AppTheme.surfaceMuted : AppTheme.primary,
-                    foregroundColor: _isPinging ? AppTheme.danger : Colors.white,
-                    side: _isPinging ? const BorderSide(color: AppTheme.border) : BorderSide.none,
+                    foregroundColor: _isPinging ? AppTheme.danger : AppTheme.onPrimary,
+                    side: _isPinging ? BorderSide(color: AppTheme.border) : BorderSide.none,
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   ),
                   child: Text(_isPinging ? 'STOP' : 'TEST'),
@@ -160,12 +160,12 @@ class _PingToolScreenState extends State<PingToolScreen> {
                     child: ActionChip(
                       label: Text(h),
                       backgroundColor: AppTheme.surface,
-                      labelStyle: const TextStyle(
+                      labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppTheme.textSecondary,
                       ),
-                      side: const BorderSide(color: AppTheme.border),
+                      side: BorderSide(color: AppTheme.border),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       onPressed: _isPinging
                           ? null
@@ -206,7 +206,7 @@ class _PingToolScreenState extends State<PingToolScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'TRANSMISSION LOG',
                   style: TextStyle(
                     fontSize: 10,
@@ -218,7 +218,7 @@ class _PingToolScreenState extends State<PingToolScreen> {
                 if (_logs.isNotEmpty)
                   GestureDetector(
                     onTap: () => setState(() => _logs.clear()),
-                    child: const Text(
+                    child: Text(
                       'Clear',
                       style: TextStyle(
                         fontSize: 12,
@@ -240,7 +240,7 @@ class _PingToolScreenState extends State<PingToolScreen> {
                         children: [
                           Icon(Icons.network_ping, size: 40, color: AppTheme.borderDark),
                           const SizedBox(height: 8),
-                          const Text(
+                          Text(
                             'Select a host to test round-trip latency',
                             style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
                           ),
@@ -270,7 +270,7 @@ class _PingToolScreenState extends State<PingToolScreen> {
                             children: [
                               Text(
                                 '#${entry.sequence.toString().padLeft(2, '0')}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 12,
                                   color: AppTheme.textMuted,
@@ -323,7 +323,7 @@ class _PingToolScreenState extends State<PingToolScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.0,

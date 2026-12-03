@@ -5,14 +5,6 @@ import 'theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      systemNavigationBarColor: AppTheme.surface,
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ),
-  );
   runApp(const NetPulseApp());
 }
 
@@ -25,6 +17,23 @@ class NetPulseApp extends StatelessWidget {
       title: 'NetPulse',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.whiteAlbumTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
+      builder: (context, child) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        AppTheme.setDark(isDark);
+        SystemChrome.setSystemUIOverlayStyle(
+          SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness:
+                isDark ? Brightness.light : Brightness.dark,
+            systemNavigationBarColor: AppTheme.surface,
+            systemNavigationBarIconBrightness:
+                isDark ? Brightness.light : Brightness.dark,
+          ),
+        );
+        return child ?? const SizedBox.shrink();
+      },
       home: const MainNavigationScreen(),
     );
   }

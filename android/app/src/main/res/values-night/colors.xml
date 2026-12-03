@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#FF141417</color>
+    <color name="widget_border">#FF27272A</color>
+    <color name="widget_box_bg">#FF1E1E22</color>
+    <color name="widget_text_primary">#FFFAFAFA</color>
+    <color name="widget_text_secondary">#FFA1A1AA</color>
+    <color name="widget_text_muted">#FF71717A</color>
+    <color name="widget_pill_bg">#FF27272A</color>
+    <color name="widget_pill_text">#FFFAFAFA</color>
+</resources>

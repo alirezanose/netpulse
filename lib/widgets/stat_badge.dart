@@ -6,7 +6,7 @@ class StatBadge extends StatelessWidget {
   final String label;
   final String value;
   final String unit;
-  final Color accentColor;
+  final Color? accentColor;
 
   const StatBadge({
     super.key,
@@ -14,7 +14,7 @@ class StatBadge extends StatelessWidget {
     required this.label,
     required this.value,
     required this.unit,
-    this.accentColor = AppTheme.primary,
+    this.accentColor,
   });
 
   @override
@@ -44,7 +44,7 @@ class StatBadge extends StatelessWidget {
               children: [
                 Text(
                   label.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.0,
@@ -58,7 +58,7 @@ class StatBadge extends StatelessWidget {
                   children: [
                     Text(
                       value,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                         color: AppTheme.textPrimary,
@@ -67,7 +67,7 @@ class StatBadge extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       unit,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.textMuted,

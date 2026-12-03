@@ -28,7 +28,7 @@ class LiveBandwidthChart extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'LIVE BANDWIDTH',
                 style: TextStyle(
                   fontSize: 10,
@@ -41,7 +41,7 @@ class LiveBandwidthChart extends StatelessWidget {
                 speedHistory.isEmpty
                     ? '0.0 Mbps'
                     : '${speedHistory.last.toStringAsFixed(1)} Mbps',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.textPrimary,
@@ -52,7 +52,7 @@ class LiveBandwidthChart extends StatelessWidget {
           const SizedBox(height: 8),
           Expanded(
             child: speedHistory.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       'Waiting for test to start',
                       style: TextStyle(color: AppTheme.textMuted, fontSize: 11),

@@ -30,14 +30,14 @@ class SpeedometerGauge extends StatelessWidget {
             const SizedBox(height: 30),
             Text(
               speedMbps.toStringAsFixed(1),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 54,
                 fontWeight: FontWeight.w800,
                 color: AppTheme.textPrimary,
                 letterSpacing: -1.5,
               ),
             ),
-            const Text(
+            Text(
               'MBPS',
               style: TextStyle(
                 fontSize: 12,
@@ -56,7 +56,7 @@ class SpeedometerGauge extends StatelessWidget {
               ),
               child: Text(
                 statusText.toUpperCase(),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.textSecondary,

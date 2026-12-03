@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'data_usage_screen.dart';
 import 'history_screen.dart';
 import 'network_info_screen.dart';
 import 'ping_tool_screen.dart';
@@ -17,6 +18,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   final List<Widget> _screens = const [
     SpeedTestScreen(),
+    DataUsageScreen(),
     NetworkInfoScreen(),
     PingToolScreen(),
     HistoryScreen(),
@@ -30,7 +32,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         children: _screens,
       ),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppTheme.surface,
           border: Border(
             top: BorderSide(color: AppTheme.border, width: 1),
@@ -44,6 +46,11 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               icon: Icon(Icons.speed_outlined, size: 22),
               activeIcon: Icon(Icons.speed, size: 22),
               label: 'Speed',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.data_usage_outlined, size: 22),
+              activeIcon: Icon(Icons.data_usage, size: 22),
+              label: 'Usage',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.hub_outlined, size: 22),

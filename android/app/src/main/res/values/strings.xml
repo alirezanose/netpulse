@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">NetPulse Daily Data Traffic Monitor (Incoming &amp; Outgoing MB/GB)</string>
+</resources>

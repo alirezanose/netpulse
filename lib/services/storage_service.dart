@@ -74,4 +74,42 @@ class StorageService {
       debugPrint('Error persisting history: $e');
     }
   }
+
+  Future<File?> _getPreferencesFile() async {
+    try {
+      final directory = await getApplicationDocumentsDirectory();
+      return File('${directory.path}/netpulse_prefs.json');
+    } catch (e) {
+      debugPrint('Error getting prefs file: $e');
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>> getPreferences() async {
+    try {
+      final file = await _getPreferencesFile();
+      if (file != null && await file.exists()) {
+        final content = await file.readAsString();
+        if (content.isNotEmpty) {
+          return json.decode(content) as Map<String, dynamic>;
+        }
+      }
+    } catch (e) {
+      debugPrint('Error reading preferences: $e');
+    }
+    return {};
+  }
+
+  Future<void> savePreference(String key, dynamic value) async {
+    try {
+      final prefs = await getPreferences();
+      prefs[key] = value;
+      final file = await _getPreferencesFile();
+      if (file != null) {
+        await file.writeAsString(json.encode(prefs));
+      }
+    } catch (e) {
+      debugPrint('Error saving preference: $e');
+    }
+  }
 }

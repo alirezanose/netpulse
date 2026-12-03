@@ -109,7 +109,7 @@ class _SpeedTestScreenState extends State<SpeedTestScreen> {
               backgroundColor: AppTheme.primary,
               content: Text(
                 'Test Complete: ${update.averageSpeedMbps.toStringAsFixed(1)} Mbps',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                style: TextStyle(color: AppTheme.onPrimary, fontWeight: FontWeight.w600),
               ),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -191,7 +191,7 @@ class _SpeedTestScreenState extends State<SpeedTestScreen> {
                         children: [
                           Text(
                             _networkInfo.connectionType.toUpperCase(),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.0,
@@ -200,7 +200,7 @@ class _SpeedTestScreenState extends State<SpeedTestScreen> {
                           ),
                           Text(
                             _isLoadingInfo ? 'Identifying...' : _networkInfo.isp,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               color: AppTheme.textPrimary,
                               fontWeight: FontWeight.w600,
@@ -315,14 +315,14 @@ class _SpeedTestScreenState extends State<SpeedTestScreen> {
                   onPressed: _startTest,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: isTesting ? AppTheme.surfaceMuted : AppTheme.primary,
-                    foregroundColor: isTesting ? AppTheme.danger : Colors.white,
-                    side: isTesting ? const BorderSide(color: AppTheme.border) : BorderSide.none,
+                    foregroundColor: isTesting ? AppTheme.danger : AppTheme.onPrimary,
+                    side: isTesting ? BorderSide(color: AppTheme.border) : BorderSide.none,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       if (isTesting) ...[
-                        const SizedBox(
+                        SizedBox(
                           width: 16,
                           height: 16,
                           child: CircularProgressIndicator(

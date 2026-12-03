@@ -39,7 +39,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
         backgroundColor: AppTheme.primary,
         content: Text(
           '$label copied to clipboard',
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: TextStyle(color: AppTheme.onPrimary, fontSize: 13),
         ),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
@@ -62,7 +62,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
         ],
       ),
       body: _isLoading
-          ? const Center(
+          ? Center(
               child: CircularProgressIndicator(color: AppTheme.primary, strokeWidth: 2),
             )
           : RefreshIndicator(
@@ -85,7 +85,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                         Container(
                           width: 52,
                           height: 52,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: AppTheme.surfaceMuted,
                             shape: BoxShape.circle,
                           ),
@@ -102,7 +102,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                         const SizedBox(height: 14),
                         Text(
                           _info.connectionType.toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.5,
@@ -112,7 +112,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                         const SizedBox(height: 4),
                         Text(
                           _info.isp,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             color: AppTheme.textSecondary,
                           ),
@@ -124,7 +124,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
 
                   const SizedBox(height: 20),
 
-                  const Text(
+                  Text(
                     'ROUTING & IP DETAILS',
                     style: TextStyle(
                       fontSize: 10,
@@ -165,7 +165,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
 
                   const SizedBox(height: 20),
 
-                  const Text(
+                  Text(
                     'ACTIVE INTERFACES',
                     style: TextStyle(
                       fontSize: 10,
@@ -184,7 +184,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppTheme.border),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Text(
                           'No active network interfaces detected.',
                           style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
@@ -203,12 +203,12 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.code, color: AppTheme.textMuted, size: 18),
+                            Icon(Icons.code, color: AppTheme.textMuted, size: 18),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Text(
                                 iface,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 13,
                                   color: AppTheme.textPrimary,
                                   fontWeight: FontWeight.w600,
@@ -256,7 +256,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
               children: [
                 Text(
                   title.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.0,
@@ -266,7 +266,7 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                 const SizedBox(height: 2),
                 Text(
                   value,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.textPrimary,
@@ -274,14 +274,14 @@ class _NetworkInfoScreenState extends State<NetworkInfoScreen> {
                 ),
                 Text(
                   subtitle,
-                  style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                  style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
                 ),
               ],
             ),
           ),
           if (onCopy != null)
             IconButton(
-              icon: const Icon(Icons.copy_outlined, size: 16, color: AppTheme.textMuted),
+              icon: Icon(Icons.copy_outlined, size: 16, color: AppTheme.textMuted),
               tooltip: 'Copy',
               onPressed: onCopy,
             ),

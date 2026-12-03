@@ -1,69 +1,126 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Beatles 'White Album' Minimalist Palette
-  static const Color background = Color(0xFFFAFAFA); // Crisp off-white
-  static const Color surface = Color(0xFFFFFFFF); // Pure white
-  static const Color surfaceMuted = Color(0xFFF4F4F5); // Soft zinc
-  static const Color border = Color(0xFFE4E4E7); // Subtle hairline border
-  static const Color borderDark = Color(0xFFD4D4D8);
+  static bool _isDark = false;
+  static bool get isDark => _isDark;
+  static void setDark(bool dark) {
+    _isDark = dark;
+  }
 
-  static const Color primary = Color(0xFF18181B); // Pitch charcoal / matte black
-  static const Color primaryLight = Color(0xFF27272A);
-  static const Color accent = Color(0xFF0D9488); // Subtle teal for active signals
-  static const Color success = Color(0xFF10B981); // Soft emerald
-  static const Color warning = Color(0xFFF59E0B); // Soft amber
-  static const Color danger = Color(0xFFEF4444); // Soft crimson
+  // Light Palette — Beatles 'White Album' Minimalist
+  static const Color _lightBackground = Color(0xFFFAFAFA);
+  static const Color _lightSurface = Color(0xFFFFFFFF);
+  static const Color _lightSurfaceMuted = Color(0xFFF4F4F5);
+  static const Color _lightBorder = Color(0xFFE4E4E7);
+  static const Color _lightBorderDark = Color(0xFFD4D4D8);
+  static const Color _lightPrimary = Color(0xFF18181B);
+  static const Color _lightPrimaryLight = Color(0xFF27272A);
+  static const Color _lightOnPrimary = Color(0xFFFFFFFF);
+  static const Color _lightTextPrimary = Color(0xFF09090B);
+  static const Color _lightTextSecondary = Color(0xFF52525B);
+  static const Color _lightTextMuted = Color(0xFFA1A1AA);
 
-  static const Color textPrimary = Color(0xFF09090B); // High contrast black
-  static const Color textSecondary = Color(0xFF52525B); // Neutral gray
-  static const Color textMuted = Color(0xFFA1A1AA); // Light muted zinc
+  // Dark Palette — Minimalist Obsidian (follows System Night Mode)
+  static const Color _darkBackground = Color(0xFF09090B);
+  static const Color _darkSurface = Color(0xFF141417);
+  static const Color _darkSurfaceMuted = Color(0xFF1E1E22);
+  static const Color _darkBorder = Color(0xFF27272A);
+  static const Color _darkBorderDark = Color(0xFF3F3F46);
+  static const Color _darkPrimary = Color(0xFFFAFAFA);
+  static const Color _darkPrimaryLight = Color(0xFFE4E4E7);
+  static const Color _darkOnPrimary = Color(0xFF09090B);
+  static const Color _darkTextPrimary = Color(0xFFFAFAFA);
+  static const Color _darkTextSecondary = Color(0xFFA1A1AA);
+  static const Color _darkTextMuted = Color(0xFF71717A);
 
-  static ThemeData get whiteAlbumTheme {
+  // Dynamic Theme-Aware Getters
+  static Color get background => _isDark ? _darkBackground : _lightBackground;
+  static Color get surface => _isDark ? _darkSurface : _lightSurface;
+  static Color get surfaceMuted =>
+      _isDark ? _darkSurfaceMuted : _lightSurfaceMuted;
+  static Color get border => _isDark ? _darkBorder : _lightBorder;
+  static Color get borderDark => _isDark ? _darkBorderDark : _lightBorderDark;
+  static Color get primary => _isDark ? _darkPrimary : _lightPrimary;
+  static Color get primaryLight =>
+      _isDark ? _darkPrimaryLight : _lightPrimaryLight;
+  static Color get onPrimary => _isDark ? _darkOnPrimary : _lightOnPrimary;
+  static Color get textPrimary =>
+      _isDark ? _darkTextPrimary : _lightTextPrimary;
+  static Color get textSecondary =>
+      _isDark ? _darkTextSecondary : _lightTextSecondary;
+  static Color get textMuted => _isDark ? _darkTextMuted : _lightTextMuted;
+
+  // Shared Semantic Accent Colors
+  static const Color accent = Color(0xFF0D9488);
+  static const Color success = Color(0xFF10B981);
+  static const Color warning = Color(0xFFF59E0B);
+  static const Color danger = Color(0xFFEF4444);
+
+  static ThemeData get whiteAlbumTheme => _buildTheme(Brightness.light);
+  static ThemeData get darkTheme => _buildTheme(Brightness.dark);
+
+  static ThemeData _buildTheme(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    final bg = dark ? _darkBackground : _lightBackground;
+    final surf = dark ? _darkSurface : _lightSurface;
+    final surfMuted = dark ? _darkSurfaceMuted : _lightSurfaceMuted;
+    final brd = dark ? _darkBorder : _lightBorder;
+    final prim = dark ? _darkPrimary : _lightPrimary;
+    final primLight = dark ? _darkPrimaryLight : _lightPrimaryLight;
+    final onPrim = dark ? _darkOnPrimary : _lightOnPrimary;
+    final txtPrim = dark ? _darkTextPrimary : _lightTextPrimary;
+    final txtSec = dark ? _darkTextSecondary : _lightTextSecondary;
+    final txtMuted = dark ? _darkTextMuted : _lightTextMuted;
+
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.light,
-      scaffoldBackgroundColor: background,
-      primaryColor: primary,
-      colorScheme: const ColorScheme.light(
-        primary: primary,
-        secondary: primaryLight,
-        surface: surface,
+      brightness: brightness,
+      scaffoldBackgroundColor: bg,
+      primaryColor: prim,
+      colorScheme: ColorScheme(
+        brightness: brightness,
+        primary: prim,
+        onPrimary: onPrim,
+        secondary: primLight,
+        onSecondary: onPrim,
         error: danger,
+        onError: Colors.white,
+        surface: surf,
+        onSurface: txtPrim,
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: surface,
+      appBarTheme: AppBarTheme(
+        backgroundColor: surf,
         elevation: 0,
         scrolledUnderElevation: 0.5,
         centerTitle: true,
         titleTextStyle: TextStyle(
-          color: textPrimary,
+          color: txtPrim,
           fontSize: 15,
           fontWeight: FontWeight.w700,
           letterSpacing: 2.0,
         ),
-        iconTheme: IconThemeData(color: textPrimary),
+        iconTheme: IconThemeData(color: txtPrim),
       ),
       cardTheme: CardThemeData(
-        color: surface,
+        color: surf,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: border, width: 1),
+          side: BorderSide(color: brd, width: 1),
         ),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: surface,
-        selectedItemColor: primary,
-        unselectedItemColor: textMuted,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: surf,
+        selectedItemColor: prim,
+        unselectedItemColor: txtMuted,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
-        selectedLabelStyle: TextStyle(
+        selectedLabelStyle: const TextStyle(
           fontWeight: FontWeight.w700,
           fontSize: 11,
           letterSpacing: 0.5,
         ),
-        unselectedLabelStyle: TextStyle(
+        unselectedLabelStyle: const TextStyle(
           fontWeight: FontWeight.w500,
           fontSize: 11,
           letterSpacing: 0.5,
@@ -71,8 +128,8 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primary,
-          foregroundColor: Colors.white,
+          backgroundColor: prim,
+          foregroundColor: onPrim,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
@@ -87,22 +144,23 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: surfaceMuted,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        fillColor: surfMuted,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: border),
+          borderSide: BorderSide(color: brd),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: border),
+          borderSide: BorderSide(color: brd),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primary, width: 1.5),
+          borderSide: BorderSide(color: prim, width: 1.5),
         ),
-        labelStyle: const TextStyle(color: textSecondary, fontSize: 13),
-        hintStyle: const TextStyle(color: textMuted, fontSize: 13),
+        labelStyle: TextStyle(color: txtSec, fontSize: 13),
+        hintStyle: TextStyle(color: txtMuted, fontSize: 13),
       ),
     );
   }

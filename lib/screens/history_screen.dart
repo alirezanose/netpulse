@@ -48,14 +48,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
           'Clear History?',
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
-        content: const Text(
+        content: Text(
           'All saved speed test records will be permanently removed.',
           style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('CANCEL', style: TextStyle(color: AppTheme.textSecondary)),
+            child: Text('CANCEL', style: TextStyle(color: AppTheme.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -101,14 +101,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
         actions: [
           if (_history.isNotEmpty)
             IconButton(
-              icon: const Icon(Icons.delete_outline, size: 20, color: AppTheme.textSecondary),
+              icon: Icon(Icons.delete_outline, size: 20, color: AppTheme.textSecondary),
               tooltip: 'Clear History',
               onPressed: _clearAll,
             ),
         ],
       ),
       body: _isLoading
-          ? const Center(
+          ? Center(
               child: CircularProgressIndicator(color: AppTheme.primary, strokeWidth: 2),
             )
           : _history.isEmpty
@@ -118,7 +118,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     children: [
                       Icon(Icons.history, size: 48, color: AppTheme.borderDark),
                       const SizedBox(height: 12),
-                      const Text(
+                      Text(
                         'No test records yet',
                         style: TextStyle(
                           fontSize: 15,
@@ -127,7 +127,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Completed tests will appear here',
                         style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                       ),
@@ -162,7 +162,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
                       const SizedBox(height: 20),
 
-                      const Text(
+                      Text(
                         'RECORDED TESTS',
                         style: TextStyle(
                           fontSize: 10,
@@ -186,7 +186,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               color: AppTheme.danger.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(14),
                             ),
-                            child: const Icon(Icons.delete_outline, color: AppTheme.danger),
+                            child: Icon(Icons.delete_outline, color: AppTheme.danger),
                           ),
                           onDismissed: (_) => _deleteItem(item.id),
                           child: Container(
@@ -215,7 +215,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                         const SizedBox(width: 6),
                                         Text(
                                           item.connectionType.toUpperCase(),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 10,
                                             fontWeight: FontWeight.w700,
                                             letterSpacing: 1.0,
@@ -226,7 +226,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                     ),
                                     Text(
                                       dateFormat.format(item.timestamp),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11,
                                         color: AppTheme.textMuted,
                                       ),
@@ -245,7 +245,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                       children: [
                                         Text(
                                           item.downloadSpeedMbps.toStringAsFixed(1),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 28,
                                             fontWeight: FontWeight.w800,
                                             color: AppTheme.textPrimary,
@@ -253,7 +253,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                           ),
                                         ),
                                         const SizedBox(width: 4),
-                                        const Text(
+                                        Text(
                                           'Mbps',
                                           style: TextStyle(
                                             fontSize: 11,
@@ -267,18 +267,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                       children: [
                                         Text(
                                           '${item.pingMs} ms',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w700,
                                             color: AppTheme.textSecondary,
                                           ),
                                         ),
                                         const SizedBox(width: 8),
-                                        const Text('•', style: TextStyle(color: AppTheme.borderDark)),
+                                        Text('•', style: TextStyle(color: AppTheme.borderDark)),
                                         const SizedBox(width: 8),
                                         Text(
                                           '${item.jitterMs} ms jitter',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11,
                                             color: AppTheme.textMuted,
                                           ),
@@ -290,7 +290,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 const SizedBox(height: 8),
                                 Text(
                                   '${item.isp} (${item.ipAddress})',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     color: AppTheme.textMuted,
                                   ),
@@ -313,7 +313,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.0,
@@ -323,7 +323,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         const SizedBox(height: 3),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
             color: AppTheme.textPrimary,
